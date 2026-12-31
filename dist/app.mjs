@@ -1,5 +1,22 @@
 import { fields, matchTool } from './filtering.mjs';
 import { createFilterMenus } from './filter-menus.mjs';
+const lang = document.documentElement.lang.startsWith('en') ? 'en' : 'es';
+const text = {
+  es: {
+    fields: {access:'Acceso',roles:'Función',environment:'Entorno',media:'Contenido',connections:'Programa / formato',favorites:'Favoritos de Paco',category:'Categoría',q:'Búsqueda'},
+    count: (shown, total) => `${shown} ${shown === 1 ? 'herramienta' : 'herramientas'}${shown !== total ? ' de ' + total : ''}`,
+    remove: 'Quitar',
+    noFavorites: ['Todavía no hay favoritos de Paco.', 'Paco todavía no seleccionó sus herramientas favoritas. Podés seguir explorando todas.'],
+    noResults: ['No encontramos esa combinación.', 'Probá otra palabra o quitá alguno de los filtros.']
+  },
+  en: {
+    fields: {access:'Access',roles:'Function',environment:'Platform',media:'Content',connections:'Software / format',favorites:"Paco's favorites",category:'Category',q:'Search'},
+    count: (shown, total) => shown === total ? `${total} tools` : `${shown} of ${total} tools`,
+    remove: 'Remove',
+    noFavorites: ['Paco has no favorites yet.', "Paco hasn't picked any favorite tools yet. You can keep exploring all of them."],
+    noResults: ["We couldn't find that combination.", 'Try another word or remove one of the filters.']
+  }
+}[lang];
 const tools = JSON.parse(document.getElementById('tools-data').textContent);
 const search = document.getElementById('search');
 const state = { q: '', category: '', favorites: '', ...Object.fromEntries(fields.map(f => [f, ''])) };
@@ -32,7 +49,7 @@ sidebarLayout.addEventListener('change', alignCategoryHeading);
 document.fonts.ready.then(alignCategoryHeading);
 const activeFilters = document.getElementById('active-filters');
 const labels = Object.fromEntries(categories.map(b => [b.dataset.category, b.firstElementChild.textContent]));
-const fieldLabels = {access:'Acceso',roles:'Función',environment:'Entorno',media:'Contenido',connections:'Programa / formato',favorites:'Favoritos de Paco',category:'Categoría',q:'Búsqueda'};
+const fieldLabels = text.fields;
 const filterMenus = createFilterMenus(filters, (field, value) => { state[field] = value; render(); });
 function updateGridCells() {
   const columns = Number(getComputedStyle(document.documentElement).getPropertyValue('--tool-columns'));
@@ -56,7 +73,7 @@ function updateGridCells() {
 }
 for (const breakpoint of ['(max-width: 1200px)','(max-width: 800px)','(max-width: 540px)']) matchMedia(breakpoint).addEventListener('change',updateGridCells);
 function render() {
-  const matched = tools.filter(t => matchTool(t, state));
+  const matched = tools.filter(t => matchTool(t, state, false, lang));
   const visible = new Set(matched.map(t => t.id));
   for (const tool of tools) cards.get(tool.id).hidden = !visible.has(tool.id);
   for (const section of sections) {
@@ -64,7 +81,7 @@ function render() {
     section.hidden = count === 0;
     section.querySelector('[data-section-count]').textContent = String(count).padStart(2, '0');
   }
-  const base = tools.filter(t => matchTool(t, state, true));
+  const base = tools.filter(t => matchTool(t, state, true, lang));
   for (const button of categories) {
     const key = button.dataset.category;
     const active = state.category === key;
@@ -72,12 +89,13 @@ function render() {
     button.classList.toggle('active', active);
     button.querySelector('[data-count]').textContent = String(key ? base.filter(t => t.category === key).length : base.length).padStart(2, '0');
   }
-  document.getElementById('result-count').textContent = `${matched.length} ${matched.length === 1 ? 'herramienta' : 'herramientas'}${matched.length !== tools.length ? ' de ' + tools.length : ''}`;
+  document.getElementById('result-count').textContent = text.count(matched.length, tools.length);
   const empty = document.getElementById('empty-state');
   empty.hidden = matched.length > 0;
   const favoritesPending = state.favorites === 'only' && !tools.some(t => t.paco_favorite === true);
-  empty.querySelector('h2').textContent = favoritesPending ? 'Todavía no hay favoritos de Paco.' : 'No encontramos esa combinación.';
-  empty.querySelector('p').textContent = favoritesPending ? 'Paco todavía no seleccionó sus herramientas favoritas. Podés seguir explorando todas.' : 'Probá otra palabra o quitá alguno de los filtros.';
+  const [emptyTitle, emptyHelp] = favoritesPending ? text.noFavorites : text.noResults;
+  empty.querySelector('h2').textContent = emptyTitle;
+  empty.querySelector('p').textContent = emptyHelp;
   filterMenus.sync(state);
   const reset = document.getElementById('reset');
   reset.disabled = !Object.values(state).some(Boolean);
@@ -86,9 +104,9 @@ function render() {
     if (!value) continue;
     const button = document.createElement('button');
     button.type = 'button';
-    const title = field === 'category' ? labels[value] : field === 'favorites' ? 'Favoritos de Paco' : value;
+    const title = field === 'category' ? labels[value] : field === 'favorites' ? fieldLabels.favorites : value;
     button.textContent = `${title} ×`;
-    button.setAttribute('aria-label', `Quitar ${fieldLabels[field]}: ${title}`);
+    button.setAttribute('aria-label', `${text.remove} ${fieldLabels[field]}: ${title}`);
     button.addEventListener('click', () => {
       state[field] = '';
       if (field === 'q') search.value = '';

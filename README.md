@@ -16,6 +16,12 @@ Los enlaces de imágenes, fuentes y módulos son relativos, por lo que funcionan
 2. Ejecutar `python3 scripts/build.py`.
 3. Guardar los cambios en `main` para publicar.
 
+## Versión en inglés
+
+El mismo script genera la web en español (`dist/index.html`) y en inglés (`dist/en/index.html`). Las traducciones están en `scripts/i18n/en.json`: cada texto en español va acompañado de su versión en inglés, y `busqueda` guarda las palabras clave en inglés de cada ficha.
+
+Al agregar o cambiar una ficha, sumar ahí su traducción. Si falta alguna, la web se publica igual con ese texto en español y el script avisa cuál es.
+
 El comportamiento y los estilos están en `dist/app.mjs`, `dist/filtering.mjs`, `dist/filter-menus.mjs` y `dist/style.css`.
 
 ## Shader
