@@ -24,8 +24,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .wordmark{font-size:2rem;font-weight:700;letter-spacing:-.07em;line-height:1;gap:.1em;align-items:baseline;align-content:center;flex-wrap:wrap;border-right:1px solid var(--line)}
 .header-caption{grid-column:2/-2;color:var(--muted);font-size:.875rem}
 .header-caption{border-right:1px solid var(--line)}
-.header-link{font-size:.9375rem;justify-content:space-between}
-.header-link:hover{color:var(--accent)}.header-caption a:hover,.header-caption a:focus-visible{color:#00ff73}
+.masthead>.header-nav{justify-content:space-between;gap:1rem;font-size:.9375rem}
+.header-nav a{padding-block:.5rem}
+.lang-link{color:var(--muted)}
+.header-link:hover,.lang-link:hover{color:var(--accent)}.header-caption a:hover,.header-caption a:focus-visible{color:#00ff73}
 .paco-face{display:inline-block;flex:none;width:.2em;height:.2em;color:var(--accent);overflow:visible}
 main{padding:0}
 .intro h1{display:flex;align-items:baseline;gap:.1em;white-space:nowrap;font-weight:400;font-size:clamp(1rem,5.35vw,4.75rem);line-height:1.12;letter-spacing:-.055em;margin:0;padding:clamp(2.25rem,4.5vw,5rem) var(--inset);border-bottom:1px solid var(--line)}
@@ -153,7 +155,6 @@ footer .last-edited{text-align:right;white-space:nowrap}
  .masthead{min-height:86px}
  .masthead>*{padding-block:1.5rem}
  .header-caption{display:none}
- .header-link{border-left:0}
  .intro h1{padding-block:2.75rem}
  .intro-copy p,.intro-copy>span{padding-block:1.75rem;font-size:1rem}
  .intro-copy p{grid-column:2}
@@ -180,7 +181,7 @@ footer .last-edited{text-align:right;white-space:nowrap}
  .masthead{grid-template-columns:1fr;min-height:76px}
  .masthead>*{padding-block:1.3rem}
  .wordmark{font-size:1.75rem;border-right:0;border-bottom:1px solid var(--line)}
- .header-link{font-size:.875rem}
+ .masthead>.header-nav{font-size:.875rem}
  .intro h1{font-size:5.1vw;padding-block:2.5rem}
  .intro-copy p,.intro-copy>span{grid-column:1;grid-row:auto;padding:1.5rem var(--inset);font-size:1rem}
  .intro-copy>span{grid-row:1;border-bottom:1px solid var(--line);font-size:.875rem}
