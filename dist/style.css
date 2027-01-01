@@ -141,6 +141,7 @@ footer>a{padding:2rem var(--inset);display:flex;align-items:center}
 footer a:hover{color:var(--accent)}
 footer .footer-meta{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem;border-top:1px solid var(--line);padding:1.25rem var(--inset);font-size:.8125rem;color:#888}
 footer .last-edited{text-align:right;white-space:nowrap}
+footer .footer-credit{display:none}
 @media(max-width:1200px){
  :root{--columns:3;--tool-columns:2;--inset:1.75rem}
  .header-caption{grid-column:2}
@@ -175,6 +176,8 @@ footer .last-edited{text-align:right;white-space:nowrap}
  footer>span:first-child{grid-column:1}
  footer p{grid-column:2;padding-block:1.75rem}
  footer>a{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding-block:1.25rem}
+ footer .footer-credit{grid-column:1/-1;display:flex;align-items:center;border-top:1px solid var(--line);padding:.75rem var(--inset);color:var(--muted)}
+ .footer-credit a{padding-block:.5rem}
 }
 @media(max-width:540px){
  :root{--columns:1;--tool-columns:1;--inset:1.25rem;--page-margin:.75rem}
